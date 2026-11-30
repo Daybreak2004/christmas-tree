@@ -897,8 +897,18 @@
       };
     }
 
+    const BUILTIN_PHOTO_FILES = [
+      { file: 'photo/微信图片_20261130165343_44_290.jpg', caption: '冬夜告白' },
+      { file: 'photo/微信图片_20261130165344_45_290.jpg', caption: '爱你老婆' },
+      { file: 'photo/微信图片_20261130165344_46_290.jpg', caption: '雪落成诗' },
+      { file: 'photo/微信图片_20261130165346_48_290.jpg', caption: '灯火可亲' },
+      { file: 'photo/微信图片_20261130165347_49_290.jpg', caption: '温柔以待' },
+      { file: 'photo/微信图片_20261130165348_50_290.jpg', caption: '平安喜乐' },
+      { file: 'photo/微信图片_20261130165406_51_290.jpg', caption: '岁岁常欢愉' },
+    ];
+
     function createDefaultPhotos() {
-      return [
+      const fallbacks = [
         makeDefaultCard('冬夜告白', 'Merry Christmas · 爱你老婆', ['#351038', '#962865'], (g) => {
           g.save();
           g.translate(270, 225);
@@ -916,7 +926,7 @@
           g.fill();
           g.restore();
         }),
-        makeDefaultCard('雪夜木屋', '灯火可亲 · 岁岁平安', ['#0d1c3a', '#2d4b7a'], (g) => {
+        makeDefaultCard('爱你老婆', '灯火可亲 · 岁岁平安', ['#0d1c3a', '#2d4b7a'], (g) => {
           g.fillStyle = '#e8f4ff';
           g.beginPath();
           g.ellipse(270, 360, 230, 62, 0, 0, fullTurn);
@@ -931,28 +941,17 @@
           g.closePath();
           g.fill();
           g.fillStyle = '#ffd670';
-          g.shadowColor = '#ffd670';
-          g.shadowBlur = 24;
           g.fillRect(202, 256, 48, 48);
           g.fillRect(290, 256, 48, 48);
-          g.shadowBlur = 0;
         }),
-        makeDefaultCard('星愿礼物', '拆开冬天的第一份惊喜', ['#311648', '#682b78'], (g) => {
+        makeDefaultCard('雪落成诗', '拆开冬天的第一份惊喜', ['#311648', '#682b78'], (g) => {
           g.fillStyle = '#ff6b9d';
           g.fillRect(172, 200, 196, 155);
           g.fillStyle = '#ffd166';
           g.fillRect(254, 200, 32, 155);
           g.fillRect(172, 258, 196, 30);
-          g.fillStyle = '#ff8bb3';
-          g.fillRect(156, 174, 228, 36);
-          g.strokeStyle = '#ffd166';
-          g.lineWidth = 12;
-          g.beginPath();
-          g.ellipse(240, 154, 34, 20, -0.35, 0, fullTurn);
-          g.ellipse(300, 154, 34, 20, 0.35, 0, fullTurn);
-          g.stroke();
         }),
-        makeDefaultCard('圣诞烟火', '与你共赴下一场浪漫', ['#140d2b', '#4d1b58'], (g) => {
+        makeDefaultCard('灯火可亲', '与你共赴下一场浪漫', ['#140d2b', '#4d1b58'], (g) => {
           const bursts = [[200, 180, '#ff87c2'], [345, 165, '#ffd773'], [275, 265, '#7de6ff']];
           for (const [bx, by, col] of bursts) {
             g.strokeStyle = col;
@@ -966,25 +965,13 @@
             }
           }
         }),
-        makeDefaultCard('暖冬热可可', '手心里的微甜暖意', ['#3e1c14', '#7d3a24'], (g) => {
+        makeDefaultCard('温柔以待', '手心里的微甜暖意', ['#3e1c14', '#7d3a24'], (g) => {
           g.fillStyle = '#fff5ea';
           g.beginPath();
           g.roundRect(176, 195, 172, 150, [14, 14, 56, 56]);
           g.fill();
-          g.strokeStyle = '#fff5ea';
-          g.lineWidth = 18;
-          g.beginPath();
-          g.arc(360, 260, 32, -1.2, 1.2);
-          g.stroke();
-          g.fillStyle = '#623120';
-          g.beginPath();
-          g.ellipse(262, 202, 74, 18, 0, 0, fullTurn);
-          g.fill();
-          g.fillStyle = '#ffe2eb';
-          g.fillRect(228, 188, 22, 18);
-          g.fillRect(262, 184, 22, 18);
         }),
-        makeDefaultCard('极光星环', '愿每个夜晚都有星光', ['#082436', '#165264'], (g) => {
+        makeDefaultCard('平安喜乐', '愿每个夜晚都有星光', ['#082436', '#165264'], (g) => {
           g.save();
           g.translate(270, 225);
           for (let r = 135; r >= 55; r -= 24) {
@@ -994,13 +981,9 @@
             g.ellipse(0, 0, r, r * 0.42, -0.25, 0, fullTurn);
             g.stroke();
           }
-          g.fillStyle = '#fff8cf';
-          g.beginPath();
-          g.arc(0, 0, 22, 0, fullTurn);
-          g.fill();
           g.restore();
         }),
-        makeDefaultCard('铃儿响叮当', '把好运系在树梢', ['#123724', '#26613e'], (g) => {
+        makeDefaultCard('岁岁常欢愉', '把好运系在树梢', ['#123724', '#26613e'], (g) => {
           g.fillStyle = '#ffd15c';
           g.beginPath();
           g.moveTo(270, 140);
@@ -1008,29 +991,26 @@
           g.lineTo(368, 308);
           g.bezierCurveTo(352, 260, 330, 155, 270, 140);
           g.fill();
-          g.fillStyle = '#e63956';
-          g.beginPath();
-          g.arc(270, 140, 20, 0, fullTurn);
-          g.fill();
-          g.fillStyle = '#f4a226';
-          g.beginPath();
-          g.arc(270, 322, 20, 0, fullTurn);
-          g.fill();
-        }),
-        makeDefaultCard('月下初雪', '雪落无声 · 心中有你', ['#1b1840', '#3d3478'], (g) => {
-          g.fillStyle = '#fff2b2';
-          g.shadowColor = '#fff2b2';
-          g.shadowBlur = 28;
-          g.beginPath();
-          g.arc(280, 210, 82, 0, fullTurn);
-          g.fill();
-          g.shadowBlur = 0;
-          g.fillStyle = '#2b2458';
-          g.beginPath();
-          g.arc(312, 192, 68, 0, fullTurn);
-          g.fill();
         }),
       ];
+
+      return BUILTIN_PHOTO_FILES.map((entry, idx) => {
+        const item = {
+          ...fallbacks[idx],
+          id: `builtin-photo-${idx}`,
+          caption: entry.caption,
+          isDefault: true,
+        };
+        const realImg = new Image();
+        realImg.onload = () => {
+          item.image = realImg;
+          // 同步更新已挂树实例的图片引用
+          const live = photoItems.find((p) => p.id === item.id);
+          if (live) live.image = realImg;
+        };
+        realImg.src = encodeURI(entry.file);
+        return item;
+      });
     }
 
     function openPhotoDb() {
@@ -1351,6 +1331,14 @@
       };
     }
 
+    function getPhotoCardDims(item, baseSize) {
+      const iw = (item.image && item.image.width) || 1;
+      const ih = (item.image && item.image.height) || 1;
+      const aspect = clamp(iw / ih, 0.72, 1.38);
+      const root = Math.sqrt(aspect);
+      return { w: baseSize * root, h: baseSize / root };
+    }
+
     function drawPolaroidCard(item, cx, cy, cardW, cardH, tilt, alpha, highlighted, options = {}) {
       const {
         scaleX = 1,
@@ -1441,13 +1429,23 @@
         ctx.stroke();
       }
 
-      // 照片画面（居中裁剪；抓取特写时带半透明效果，可清晰透过照片看见背后发光旋转的圣诞树）
+      // 照片画面（按相框比例居中适配裁剪，尽量保留人物与风景；抓取特写时带半透明效果）
       const img = item.image;
       const imgW = img.width || 1;
       const imgH = img.height || 1;
-      const srcSide = Math.min(imgW, imgH);
-      const sx = (imgW - srcSide) / 2;
-      const sy = (imgH - srcSide) / 2;
+      const srcAspect = imgW / imgH;
+      const dstAspect = cardW / Math.max(1, cardH);
+      let sx = 0;
+      let sy = 0;
+      let sw = imgW;
+      let sh = imgH;
+      if (srcAspect > dstAspect) {
+        sw = imgH * dstAspect;
+        sx = (imgW - sw) * 0.5;
+      } else {
+        sh = imgW / dstAspect;
+        sy = (imgH - sh) * 0.38; // 略微偏上保留人像头部构图
+      }
       const photoAlpha = alpha * lerp(1.0, 0.66, glassBlend);
 
       ctx.save();
@@ -1455,7 +1453,7 @@
       ctx.roundRect(-cardW / 2, -halfH + pad, cardW, cardH, Math.max(2, r * 0.5));
       ctx.clip();
       ctx.globalAlpha = photoAlpha;
-      ctx.drawImage(img, sx, sy, srcSide, srcSide, -cardW / 2, -halfH + pad, cardW, cardH);
+      ctx.drawImage(img, sx, sy, sw, sh, -cardW / 2, -halfH + pad, cardW, cardH);
 
       // 抓取半透明琉璃态下的斜向高光反光层
       if (glassBlend > 0.05) {
@@ -1623,6 +1621,7 @@
         }
 
         const baseCard = clamp(p.perspective * 1.18, 28, 122);
+        const dims = getPhotoCardDims(item, baseCard);
         const radialDist = Math.max(0.5, Math.hypot(p.rx, p.rz));
         const facing = clamp(-p.rz / radialDist, -1, 1);
         const scaleX = lerp(0.7, 1.0, (facing + 1) * 0.5);
@@ -1630,8 +1629,8 @@
 
         item.screenX = p.sx;
         item.screenY = p.sy;
-        item.screenW = baseCard * scaleX;
-        item.screenH = baseCard;
+        item.screenW = dims.w * scaleX;
+        item.screenH = dims.h;
         item.depth = p.depth;
         item.visible = p.sx > -120 && p.sx < width + 120 && p.sy > -120 && p.sy < height + 120;
 
@@ -1646,7 +1645,7 @@
         }
 
         if (i !== focusedIdx && !(focusBlend > 0.01 && i === lastFocusedIdx)) {
-          const entry = { item, p, pa, baseCard, scaleX, tilt };
+          const entry = { item, p, pa, dims, scaleX, tilt };
           if (p.rz > 0.25) backCards.push(entry);
           else frontCards.push(entry);
         }
@@ -1655,10 +1654,10 @@
 
       // 1. 先绘制转到树背面的照片（随后会被圣诞树前景粒子自然遮挡并透过针叶缝隙隐约可见）
       backCards.sort((a, b) => b.p.depth - a.p.depth);
-      for (const { item, p, pa, baseCard, scaleX, tilt } of backCards) {
+      for (const { item, p, pa, dims, scaleX, tilt } of backCards) {
         if (!item.visible) continue;
         const alpha = clamp(0.72 - p.rz * 0.06, 0.36, 0.72);
-        drawPolaroidCard(item, p.sx, p.sy, baseCard, baseCard, tilt, alpha, false, {
+        drawPolaroidCard(item, p.sx, p.sy, dims.w, dims.h, tilt, alpha, false, {
           scaleX,
           anchorPos: pa,
         });
@@ -1705,12 +1704,12 @@
 
       // 4. 再绘制树正面的挂树照片（挂绳自然垂落，悬停可高亮抓取）
       frontCards.sort((a, b) => b.p.depth - a.p.depth);
-      for (const { item, p, pa, baseCard, scaleX, tilt } of frontCards) {
+      for (const { item, p, pa, dims, scaleX, tilt } of frontCards) {
         if (!item.visible) continue;
         const isHovered = item.idx === hoverIdx;
         const scaleMult = isHovered ? 1.18 : 1.0;
         const alpha = clamp(1.22 - (p.depth - 8.5) * 0.04, 0.78, 0.98);
-        drawPolaroidCard(item, p.sx, p.sy, baseCard * scaleMult, baseCard * scaleMult, tilt, alpha, isHovered, {
+        drawPolaroidCard(item, p.sx, p.sy, dims.w * scaleMult, dims.h * scaleMult, tilt, alpha, isHovered, {
           scaleX,
           anchorPos: pa,
         });
@@ -1738,19 +1737,21 @@
         ctx.fillRect(0, 0, width, height);
 
         const baseZoomSize = Math.min(width, height) * 0.34;
-        const targetSize = baseZoomSize * focusedCurrentScale;
+        const targetDims = getPhotoCardDims(item, baseZoomSize * focusedCurrentScale);
         const fromW = item.screenW || 64;
+        const fromH = item.screenH || 64;
         const fromX = item.screenX || centerX;
         const fromY = item.screenY || centerY;
 
-        const drawSize = lerp(fromW, targetSize, focusBlend);
+        const drawW = lerp(fromW, targetDims.w, focusBlend);
+        const drawH = lerp(fromH, targetDims.h, focusBlend);
         const parallaxX = pointer.active ? (pointer.x - 0.5) * 34 * pixelScale * focusBlend : 0;
         const parallaxY = pointer.active ? (pointer.y - 0.5) * 24 * pixelScale * focusBlend : 0;
         const drawX = lerp(fromX, centerX + parallaxX, focusBlend);
         const drawY = lerp(fromY, centerY + 12 * pixelScale + parallaxY, focusBlend);
         const tilt = pointer.active ? (pointer.x - 0.5) * 0.09 * focusBlend : 0;
 
-        drawPolaroidCard(item, drawX, drawY, drawSize, drawSize, tilt, 1, true, {
+        drawPolaroidCard(item, drawX, drawY, drawW, drawH, tilt, 1, true, {
           glassBlend: focusBlend,
         });
       }
